@@ -5,379 +5,630 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="An introduction to Pokémon Champions—how the cross-platform battle arena was born, its Pokémon Stadium heritage, and its evolution into a global VGC hub."
+    content="Learn Pokémon VGC basics, explore the complete VGC history from 2008 to 2026, and discover Pokémon Champions, Regulation M-D, Mega Evolution, and the Omni Ring."
   />
-  <title>Pokémon Champions — Origins, Birth &amp; Battle History</title>
+  <title>Pokémon VGC &amp; Champions — Official-Style Academy &amp; Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Two-Tier Official Champions Header -->
   <header class="site-header" id="top">
-    <div class="container nav-container">
-      <a class="brand" href="#top" aria-label="Pokémon Champions Home">
-        <svg
-          class="brand-mark"
-          viewBox="0 0 40 40"
-          width="36"
-          height="36"
-          aria-hidden="true"
-        >
-          <circle cx="20" cy="20" r="18" fill="#131c36" stroke="#38bdf8" stroke-width="2.5" />
-          <path d="M2 20h36" stroke="#38bdf8" stroke-width="2.5" />
-          <path d="M4 20a16 16 0 0 1 32 0" fill="#ef4444" fill-opacity="0.85" />
-          <circle cx="20" cy="20" r="6" fill="#0b1020" stroke="#f59e0b" stroke-width="2.5" />
-          <circle cx="20" cy="20" r="2.2" fill="#f8fafc" />
-        </svg>
-        <span class="brand-text">
-          <span class="brand-title">Pokémon Champions</span>
-          <span class="brand-subtitle">Origins &amp; History</span>
-        </span>
-      </a>
-
+    <div class="utility-bar">
       <button
-        class="nav-toggle"
+        class="motion-toggle"
+        id="motion-toggle"
         type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Toggle navigation menu"
+        aria-pressed="false"
       >
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
+        <span class="motion-radio" aria-hidden="true"></span>
+        <span>Reduced Motion</span>
       </button>
+    </div>
 
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
-        <a href="#overview">Introduction</a>
-        <a href="#birth">How It Was Born</a>
-        <a href="#history">Battle History</a>
-        <a href="#features">Features</a>
-      </nav>
+    <div class="main-nav-bar">
+      <div class="container nav-inner">
+        <a class="brand-crest" href="#top" aria-label="VGC & Pokémon Champions Home">
+          <div class="crest-badge">
+            <span class="crest-top">VGC &amp; POKÉMON</span>
+            <span class="crest-bottom">CHAMPIONS</span>
+          </div>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+          <a href="#champions-intro">INTRODUCING</a>
+          <a href="#learn-vgc">LEARN VGC</a>
+          <a href="#vgc-history">VGC HISTORY</a>
+          <a href="#regulations">REG M-D &amp; MECHANICS</a>
+          <div class="nav-dropdown">
+            <button
+              class="dropdown-trigger"
+              id="quick-links-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="quick-links-menu"
+            >
+              MORE <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-menu" id="quick-links-menu" hidden>
+              <a href="#learn-vgc" data-jump-tab="simulator">BRING 6, PICK 4 PRACTICE</a>
+              <a href="#regulations">OMNI RING &amp; MEGA RULES</a>
+              <a href="#quiz">VGC MASTERY QUIZ</a>
+            </div>
+          </div>
+        </nav>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span class="mobile-menu-label">MENU</span>
+          <span class="mobile-menu-circle" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Cross-Platform Competitive Arena</p>
-          <h1>Pokémon Champions: Where Every Generation Meets in Battle</h1>
+    <!-- Hero Section: Royal Blue / Deep Indigo Curved Arena Banner -->
+    <section class="hero-section">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-particles" aria-hidden="true">
+        <span class="particle p1"></span>
+        <span class="particle p2"></span>
+        <span class="particle p3"></span>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <div class="hero-tag-row">
+            <span class="lime-tag">2026 SEASON</span>
+            <span class="lime-tag">REGULATION M-D LIVE</span>
+          </div>
+          <h1>VGC HISTORY &amp; POKÉMON CHAMPIONS ARE HERE!</h1>
           <p class="hero-lead">
-            Built purely for strategic Trainer-versus-Trainer combat,
-            <strong>Pokémon Champions</strong> strips away traditional region exploration to deliver
-            a unified championship stage across Nintendo Switch and mobile devices.
+            Learn official 4v4 Double Battle rules, explore the evolution of the Pokémon Video Game
+            Championships from 2008 to 2026, and master <strong>Pokémon Champions</strong> on
+            Nintendo Switch and mobile.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#birth">Explore How It Was Born</a>
-            <a class="btn btn-secondary" href="#history">View Battle Lineage</a>
+          <div class="hero-cta-group">
+            <a class="pill-btn pill-btn-purple" href="#learn-vgc">
+              <span class="btn-ball" aria-hidden="true"></span>
+              <span>Learn VGC Basics</span>
+            </a>
+            <a class="pill-btn pill-btn-dark" href="#regulations">
+              <span>Explore Reg M-D</span>
+            </a>
           </div>
 
-          <dl class="quick-facts" aria-label="Key milestones">
-            <div class="fact-item">
-              <dt>Revealed</dt>
-              <dd>Feb 27, 2025</dd>
+          <dl class="hero-metrics" aria-label="Key milestones">
+            <div class="metric-item">
+              <dt>FIRST WORLDS</dt>
+              <dd>2009 (San Diego)</dd>
             </div>
-            <div class="fact-item">
-              <dt>Switch Launch</dt>
+            <div class="metric-item">
+              <dt>SWITCH LAUNCH</dt>
               <dd>Apr 8, 2026</dd>
             </div>
-            <div class="fact-item">
-              <dt>Mobile Launch</dt>
+            <div class="metric-item">
+              <dt>MOBILE CROSS-PLAY</dt>
               <dd>Jun 17, 2026</dd>
             </div>
-            <div class="fact-item">
-              <dt>Developer</dt>
-              <dd>The Pokémon Works</dd>
+            <div class="metric-item">
+              <dt>CURRENT REG</dt>
+              <dd>Reg M-D (80+ Megas)</dd>
             </div>
           </dl>
         </div>
 
-        <aside class="hero-card" aria-label="Arena spotlight summary">
-          <div class="arena-crest" aria-hidden="true">
-            <svg viewBox="0 0 220 150" class="arena-svg">
-              <defs>
-                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#38bdf8" />
-                  <stop offset="50%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#ef4444" />
-                </linearGradient>
-              </defs>
-              <ellipse cx="110" cy="112" rx="92" ry="26" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.8" />
-              <ellipse cx="110" cy="112" rx="64" ry="17" fill="#172554" fill-opacity="0.55" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4" />
-              <circle cx="110" cy="66" r="34" fill="#0f172a" stroke="url(#ringGrad)" stroke-width="3" />
-              <path d="M76 66h68" stroke="#94a3b8" stroke-width="3" />
-              <path d="M78 66a32 32 0 0 1 64 0" fill="#ef4444" fill-opacity="0.85" />
-              <circle cx="110" cy="66" r="10" fill="#0b1020" stroke="#f59e0b" stroke-width="3" />
-              <circle cx="110" cy="66" r="4" fill="#f8fafc" />
-            </svg>
+        <aside class="hero-spotlight reveal" aria-label="Trailer-style Arena Card">
+          <div class="spotlight-tab">OMNI RING &amp; REG M-D</div>
+          <div class="spotlight-frame">
+            <div class="omni-visual" aria-hidden="true">
+              <svg viewBox="0 0 240 165" class="omni-svg">
+                <defs>
+                  <linearGradient id="mintLime" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#47d7a6" />
+                    <stop offset="100%" stop-color="#b7ea3a" />
+                  </linearGradient>
+                </defs>
+                <circle class="orbit-outer" cx="120" cy="82" r="64" fill="none" stroke="url(#mintLime)" stroke-width="2.5" stroke-dasharray="10 6" />
+                <circle class="orbit-inner" cx="120" cy="82" r="48" fill="none" stroke="#818cf8" stroke-width="2" />
+                <circle cx="120" cy="82" r="32" fill="#090f42" stroke="#ffffff" stroke-width="2.5" />
+                <path d="M88 82h64" stroke="#ffffff" stroke-width="2.5" />
+                <path d="M90 82a30 30 0 0 1 60 0" fill="#ef4444" />
+                <circle cx="120" cy="82" r="9" fill="#0b1046" stroke="#facc15" stroke-width="3" />
+                <circle cx="120" cy="82" r="3.5" fill="#ffffff" />
+              </svg>
+            </div>
+            <h2>CROSS-PLATFORM VGC ARENA</h2>
+            <p>
+              Built by <strong>The Pokémon Works</strong> and planned by <strong>Game Freak</strong>.
+              Currently running <strong>Regulation M-D</strong> (Dec 2026 – Mar 2027) with
+              <strong>Mega Evolution</strong> active and <strong>Terastallization</strong> shelved.
+            </p>
+            <div class="spotlight-pills">
+              <span>Ranked Battles</span>
+              <span>Casual Battles</span>
+              <span>Private Battles</span>
+              <span>Pokémon HOME</span>
+            </div>
           </div>
-          <h2 class="card-heading">Built for the World Stage</h2>
-          <p class="card-body">
-            Planned by <strong>Game Freak</strong> and developed by <strong>The Pokémon Works</strong>
-            (the joint studio of The Pokémon Company and ILCA), <em>Pokémon Champions</em> connects
-            <strong>Pokémon HOME</strong> teams directly to official Play! Pokémon VGC formats.
-          </p>
-          <ul class="pill-list" aria-label="Supported highlights">
-            <li>Single &amp; Double Battles</li>
-            <li>Cross-Play Switch &amp; Mobile</li>
-            <li>Mega Evolution Era</li>
-            <li>Pokémon HOME Sync</li>
-          </ul>
         </aside>
       </div>
+
+      <!-- Curved Mint-to-Lime Swoosh Bottom Edge -->
+      <div class="swoosh-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,30 C360,95 1080,-10 1440,55 L1440,90 L0,90 Z" fill="url(#heroSwooshGrad)" />
+          <defs>
+            <linearGradient id="heroSwooshGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#47d7a6" />
+              <stop offset="100%" stop-color="#b7ea3a" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
     </section>
 
-    <!-- Introduction Section -->
-    <section class="section" id="overview">
+    <!-- Section 1: Mint-to-Lime Gradient Banner — Introducing Pokémon Champions & How It Was Born -->
+    <section class="section section-mint" id="champions-intro">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Introduction</p>
-          <h2>What Is Pokémon Champions?</h2>
-          <p class="section-subtitle">
-            Unlike mainline Pokémon RPGs focused on catching wild Pokémon, traveling across towns,
-            and earning Gym Badges, <em>Pokémon Champions</em> is dedicated entirely to competitive
-            turn-based battling.
-          </p>
-        </div>
+        <div class="split-showcase reveal">
+          <div class="framed-media">
+            <div class="red-offset-frame" aria-hidden="true"></div>
+            <div class="showcase-card-dark">
+              <span class="lime-tag">HOW IT WAS BORN</span>
+              <h3>From a 20-Year Stadium Void to Global Arena</h3>
+              <ul class="origin-timeline-mini">
+                <li>
+                  <strong>2006 • Last Console Battle Arena:</strong>
+                  After <em>Pokémon Battle Revolution</em> (Wii), fans waited nearly two decades for
+                  a dedicated battle-only console title while VGC exploded globally.
+                </li>
+                <li>
+                  <strong>March 2024 • The Pokémon Works:</strong>
+                  The Pokémon Company and <strong>ILCA</strong> (co-developers of <em>Pokémon HOME</em>)
+                  formed <strong>The Pokémon Works</strong> to manage apps and build specialized titles.
+                </li>
+                <li>
+                  <strong>2025–2026 • Reveal &amp; Launch:</strong>
+                  Planned by <strong>Game Freak</strong>, revealed <strong>Feb 27, 2025</strong>,
+                  launched on Switch/Switch 2 on <strong>Apr 8, 2026</strong>, and launched on iOS &amp;
+                  Android with cross-play on <strong>Jun 17, 2026</strong>.
+                </li>
+              </ul>
+            </div>
+          </div>
 
-        <div class="card-grid three-col">
-          <article class="info-card">
-            <span class="card-tag">01 • Pure Combat</span>
-            <h3>Focused on Strategy</h3>
+          <div class="showcase-copy">
+            <p class="eyebrow-navy">INTRODUCING POKÉMON CHAMPIONS</p>
+            <h2>ALL STRATEGY. NO GYM BADGES IN THE WAY.</h2>
             <p>
-              Every match centers on core Pokémon fundamentals—type matchups, Abilities, held items,
-              move synergies, and predictive team building—without a story campaign in the way.
+              Unlike mainline Pokémon RPGs focused on catching wild Pokémon and exploring regions,
+              <strong>Pokémon Champions</strong> puts 100% of its spotlight on turn-based Trainer
+              battles—powered by types, Abilities, moves, and predictive team building.
             </p>
-          </article>
-
-          <article class="info-card">
-            <span class="card-tag">02 • Cross-Platform</span>
-            <h3>Switch &amp; Mobile Together</h3>
             <p>
-              Trainers on Nintendo Switch, Nintendo Switch 2, iOS, and Android share the same online
-              arena. Linking a Nintendo Account carries save progression seamlessly across devices.
+              Link your <strong>Pokémon HOME</strong> account to bring compatible Pokémon from
+              <em>Pokémon Scarlet &amp; Violet</em> and <em>Pokémon GO</em> straight into
+              <strong>Ranked</strong>, <strong>Casual</strong>, or <strong>Private</strong> battles
+              in Single and Double formats across Switch and mobile.
             </p>
-          </article>
-
-          <article class="info-card">
-            <span class="card-tag">03 • Connected Roster</span>
-            <h3>Powered by Pokémon HOME</h3>
-            <p>
-              Compatible partners raised in games like <em>Pokémon Scarlet and Violet</em> or
-              <em>Pokémon GO</em> can step onto the stadium floor via Pokémon HOME integration.
-            </p>
-          </article>
+            <a class="pill-btn pill-btn-purple" href="#regulations">
+              <span class="btn-ball" aria-hidden="true"></span>
+              <span>See Reg M-D &amp; Mechanics</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Was Born Section -->
-    <section class="section section-alt" id="birth">
+    <!-- Diagonal Poké Ball Tape Divider -->
+    <div class="pokeball-tape" aria-hidden="true">
+      <div class="tape-track">
+        <span>VGC ACADEMY</span>
+        <span>BRING 6 PICK 4</span>
+        <span>LEVEL 50 DOUBLES</span>
+        <span>OPEN TEAM SHEETS</span>
+        <span>REGULATION M-D</span>
+        <span>VGC ACADEMY</span>
+        <span>BRING 6 PICK 4</span>
+        <span>LEVEL 50 DOUBLES</span>
+      </div>
+    </div>
+
+    <!-- Section 2: Off-White Diamond-Lattice Surface — Learn VGC Basics + Simulator -->
+    <section class="section section-light" id="learn-vgc">
+      <div class="watermark-pokeball" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Origin Story</p>
-          <h2>How Pokémon Champions Was Born</h2>
-          <p class="section-subtitle">
-            The game emerged from nearly twenty years of fan demand for a modern console battle
-            simulator—combined with a major structural shift inside The Pokémon Company.
+        <div class="section-head-light reveal">
+          <p class="eyebrow-purple">LEARN VGC FUNDAMENTALS</p>
+          <h2>BATTLE YOUR WAY IN OFFICIAL VGC</h2>
+          <p>
+            The Pokémon Video Game Championships (VGC) is Play! Pokémon’s premier competitive
+            circuit. Switch tabs below to master the rules, core tactics, and practice a “Bring 6,
+            Pick 4” squad preview.
           </p>
         </div>
 
-        <div class="origin-layout">
-          <article class="origin-step">
-            <div class="step-badge">Chapter 1</div>
-            <h3>A Twenty-Year Stadium Void</h3>
-            <p>
-              After <em>Pokémon Battle Revolution</em> launched on the Wii in 2006, the franchise had
-              no standalone, battle-only console title for almost two decades. Meanwhile, official
-              Play! Pokémon Video Game Championships (VGC) grew into a massive global esport, leaving
-              players wishing for a dedicated, tournament-style battle hub.
-            </p>
-          </article>
+        <div class="tabs-shell reveal">
+          <div class="tab-bar" role="tablist" aria-label="Learn VGC modules">
+            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="rules">
+              Core Rules &amp; Timers
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tactics">
+              Essential VGC Tactics
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="simulator">
+              Bring 6, Pick 4 Practice
+            </button>
+          </div>
 
-          <article class="origin-step">
-            <div class="step-badge">Chapter 2</div>
-            <h3>The Birth of The Pokémon Works (March 2024)</h3>
-            <p>
-              In March 2024, The Pokémon Company partnered with <strong>ILCA</strong>—the studio
-              behind <em>Pokémon Brilliant Diamond &amp; Shining Pearl</em> and <em>Pokémon HOME</em>—to
-              form a joint venture called <strong>The Pokémon Works</strong>. Its mission was to
-              manage ecosystem apps and develop specialized Pokémon titles alongside Game Freak.
-            </p>
-          </article>
+          <div class="tab-panel active" id="tab-rules" role="tabpanel">
+            <div class="light-cards-grid">
+              <article class="white-news-card">
+                <span class="lime-tag">FORMAT</span>
+                <h3>4v4 Double Battles</h3>
+                <p>
+                  Register <strong>6 Pokémon</strong>, inspect your opponent’s 6 in Team Preview, and
+                  pick <strong>4 Pokémon</strong> (2 Leads + 2 Back) for each battle.
+                </p>
+              </article>
 
-          <article class="origin-step">
-            <div class="step-badge">Chapter 3</div>
-            <h3>Game Freak’s Plan &amp; The 2025 Reveal</h3>
-            <p>
-              With Game Freak overseeing core planning and battle design, <em>The Pokémon Works</em>
-              built <em>Pokémon Champions</em> as its debut flagship game. Officially unveiled on
-              <strong>February 27, 2025</strong> during Pokémon Presents, its reveal trailer teased a
-              symbolic clash between Mega Charizard X and a Terastallized Dondozo—signaling an
-              ambitious new home for cross-generational competitive play.
-            </p>
-          </article>
+              <article class="white-news-card">
+                <span class="lime-tag">STANDARD RULES</span>
+                <h3>Level 50 &amp; Clauses</h3>
+                <p>
+                  All Pokémon auto-level to <strong>Level 50</strong>. Matches enforce the
+                  <strong>Species Clause</strong> (no duplicate species) and
+                  <strong>Item Clause</strong> (no duplicate held items).
+                </p>
+              </article>
+
+              <article class="white-news-card">
+                <span class="lime-tag">TOURNAMENTS</span>
+                <h3>Timers &amp; Divisions</h3>
+                <p>
+                  Official clocks enforce a <strong>7-minute player timer</strong> and
+                  <strong>20-minute game timer</strong> across <strong>Junior</strong>,
+                  <strong>Senior</strong> (13–16), and <strong>Masters</strong> (17+) divisions.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-tactics" role="tabpanel">
+            <div class="light-cards-grid">
+              <article class="white-news-card">
+                <span class="lime-tag">DEFENSE</span>
+                <h3>Protect &amp; Double-Targets</h3>
+                <p>
+                  Because two foes can target one slot on the same turn, <strong>Protect</strong> is
+                  essential—blocking damage, stalling field turns, and shielding partners during
+                  spread attacks.
+                </p>
+              </article>
+
+              <article class="white-news-card">
+                <span class="lime-tag">SPEED CONTROL</span>
+                <h3>Tailwind vs. Trick Room</h3>
+                <p>
+                  <strong>Tailwind</strong> doubles your side’s Speed for 4 turns, while
+                  <strong>Trick Room</strong> reverses turn order for 5 turns so slow, bulky
+                  attackers move first.
+                </p>
+              </article>
+
+              <article class="white-news-card">
+                <span class="lime-tag">TRANSPARENCY</span>
+                <h3>Open Team Sheets (OTS)</h3>
+                <p>
+                  Modern official VGC events share full items, Abilities, and movesets upfront—making
+                  battles a test of pure prediction, positioning, and damage math.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-simulator" role="tabpanel">
+            <div class="sim-panel">
+              <div class="sim-header">
+                <div>
+                  <h3>Team Preview Practice: Bring 6, Pick 4</h3>
+                  <p>
+                    Click <strong>4 roles</strong> below (first 2 become your Leads, next 2 stay in
+                    the Back).
+                  </p>
+                </div>
+                <div class="sim-controls">
+                  <span class="sim-count" id="sim-counter">0 / 4 Selected</span>
+                  <button class="pill-btn pill-btn-dark btn-compact" type="button" id="sim-reset">
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="roster-grid" id="roster-grid">
+                <button class="roster-card" type="button" data-role="mega" data-name="Mega Sweeper">
+                  <span class="lime-tag">MEGA ACE</span>
+                  <strong>Mega Offense</strong>
+                  <small>Holds Mega Stone • High burst damage</small>
+                </button>
+                <button class="roster-card" type="button" data-role="speed" data-name="Tailwind Setter">
+                  <span class="lime-tag">SPEED CONTROL</span>
+                  <strong>Tailwind Support</strong>
+                  <small>Doubles Speed for 4 turns</small>
+                </button>
+                <button class="roster-card" type="button" data-role="trickroom" data-name="Trick Room Setter">
+                  <span class="lime-tag">SPEED CONTROL</span>
+                  <strong>Trick Room Anchor</strong>
+                  <small>Reverses turn order for 5 turns</small>
+                </button>
+                <button class="roster-card" type="button" data-role="redirect" data-name="Redirection Wall">
+                  <span class="lime-tag">SUPPORT</span>
+                  <strong>Follow Me / Rage Powder</strong>
+                  <small>Draws single-target hits away</small>
+                </button>
+                <button class="roster-card" type="button" data-role="pivot" data-name="Intimidate Pivot">
+                  <span class="lime-tag">DISRUPTION</span>
+                  <strong>Fake Out + Intimidate</strong>
+                  <small>Drops Attack &amp; controls leads</small>
+                </button>
+                <button class="roster-card" type="button" data-role="breaker" data-name="Spread Attacker">
+                  <span class="lime-tag">COVERAGE</span>
+                  <strong>Spread Move Attacker</strong>
+                  <small>Hits both foes safely</small>
+                </button>
+              </div>
+
+              <div class="sim-feedback" id="sim-feedback" aria-live="polite">
+                Select 4 squad roles above to preview your Lead pair and Back pair.
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Battle History & Lineage Section -->
-    <section class="section" id="history">
+    <!-- Section 3: Royal Blue Isometric Grid — VGC History (2008–2026) -->
+    <section class="section section-royal" id="vgc-history">
       <div class="container">
-        <div class="section-header header-with-controls">
+        <div class="section-head-dark split-head reveal">
           <div>
-            <p class="eyebrow">Historical Lineage</p>
-            <h2>From Pokémon Stadium to Pokémon Champions</h2>
-            <p class="section-subtitle">
-              Trace how three decades of 3D arena spin-offs and competitive tournaments paved the way
-              for <em>Pokémon Champions</em>.
+            <p class="eyebrow-lime">COMPLETE ARCHIVE</p>
+            <h2>HISTORY OF POKÉMON VGC (2008–2026)</h2>
+            <p>
+              Filter across eras to trace how competitive Pokémon evolved from the 2008 Showdown to
+              the 2026 San Francisco Worlds and <em>Pokémon Champions</em>.
             </p>
           </div>
 
-          <div class="filter-group" role="group" aria-label="Filter battle history eras">
-            <button class="filter-btn active" type="button" data-filter="all">All Eras</button>
-            <button class="filter-btn" type="button" data-filter="classic">Classic Console Era</button>
-            <button class="filter-btn" type="button" data-filter="modern">Modern &amp; Champions</button>
+          <div class="filter-row" role="group" aria-label="Filter VGC history">
+            <button class="filter-chip active" type="button" data-era-filter="all">All Eras</button>
+            <button class="filter-chip" type="button" data-era-filter="ds">DS &amp; 3DS (2008–2017)</button>
+            <button class="filter-chip" type="button" data-era-filter="switch">Switch (2020–2025)</button>
+            <button class="filter-chip" type="button" data-era-filter="champions">Champions (2026)</button>
           </div>
         </div>
 
-        <ol class="timeline" id="history-timeline">
-          <li class="timeline-item" data-era="classic">
-            <div class="timeline-year">1998–2000</div>
-            <div class="timeline-content">
-              <h3>Pokémon Stadium &amp; Stadium 2 (Nintendo 64)</h3>
-              <p>
-                The pioneers of 3D Pokémon combat. Using the N64 Transfer Pak, Trainers imported
-                teams directly from Game Boy cartridges onto big-screen stadiums—establishing the
-                core idea behind modern battle hubs.
-              </p>
-            </div>
-          </li>
+        <div class="history-cards-grid" id="vgc-timeline">
+          <article class="history-card reveal" data-era="ds">
+            <span class="lime-tag">2008 • GEN IV</span>
+            <h3>Video Game Showdown (Diamond &amp; Pearl)</h3>
+            <p>
+              Official precursor side event at TCG Worlds proving Double Battles on handheld
+              hardware.
+            </p>
+          </article>
 
-          <li class="timeline-item" data-era="classic">
-            <div class="timeline-year">2003–2005</div>
-            <div class="timeline-content">
-              <h3>Pokémon Colosseum &amp; XD: Gale of Darkness (GameCube)</h3>
-              <p>
-                Developed by Genius Sonority, these titles popularized dramatic 3D Double Battles and
-                cinematic arena camera work, reinforcing Double Battles as the heartbeat of
-                competitive strategy.
-              </p>
-            </div>
-          </li>
+          <article class="history-card reveal" data-era="ds">
+            <span class="lime-tag">2009 • GEN IV</span>
+            <h3>Official VGC Birth &amp; First Worlds</h3>
+            <p>
+              Inaugural VGC World Championships in San Diego (<em>Platinum</em>); Kazuyuki Tsuji
+              crowned first World Champion.
+            </p>
+          </article>
 
-          <li class="timeline-item" data-era="classic">
-            <div class="timeline-year">2006</div>
-            <div class="timeline-content">
-              <h3>Pokémon Battle Revolution (Wii)</h3>
-              <p>
-                Connected Nintendo DS games to the Wii over Wi-Fi for online stadium battles. For
-                two decades afterward, it stood as the final console battle-only spin-off.
-              </p>
-            </div>
-          </li>
+          <article class="history-card reveal" data-era="ds">
+            <span class="lime-tag">2010 • GEN IV</span>
+            <h3>HGSS Restricted Legends &amp; Weather</h3>
+            <p>
+              Early Restricted ruleset featuring Kyogre, Groudon, Mewtwo, and Rayquaza shaping
+              weather-based doubles.
+            </p>
+          </article>
 
-          <li class="timeline-item" data-era="modern">
-            <div class="timeline-year">2009–2024</div>
-            <div class="timeline-content">
-              <h3>Rise of VGC Esports &amp; Pokémon HOME</h3>
-              <p>
-                The official Pokémon World Championships expanded globally while cloud storage evolved
-                into <em>Pokémon HOME</em>. Trainers increasingly needed a single, accessible arena
-                where teams from multiple games could compete under standardized rules.
-              </p>
-            </div>
-          </li>
+          <article class="history-card reveal" data-era="ds">
+            <span class="lime-tag">2014 • GEN VI</span>
+            <h3>X &amp; Y: Mega Evolution Debut</h3>
+            <p>
+              Transitioned to 3D hardware and Mega Evolution, capped by Se Jun Park’s legendary
+              Pachirisu Worlds win.
+            </p>
+          </article>
 
-          <li class="timeline-item" data-era="modern">
-            <div class="timeline-year">2025–2026</div>
-            <div class="timeline-content">
-              <h3>Pokémon Champions Launches Worldwide</h3>
-              <p>
-                Announced on Pokémon Day 2025, <em>Pokémon Champions</em> launched on Nintendo Switch
-                and Switch 2 on <strong>April 8, 2026</strong>, followed by global iOS and Android
-                cross-play on <strong>June 17, 2026</strong>—uniting casual challengers and official
-                VGC competitors in one stadium.
-              </p>
-            </div>
-          </li>
-        </ol>
+          <article class="history-card reveal" data-era="ds">
+            <span class="lime-tag">2016 • GEN VI</span>
+            <h3>ORAS Primal &amp; Mega Rayquaza Peak</h3>
+            <p>
+              Dual-restricted era defined by Primal Kyogre, Primal Groudon, and Mega Rayquaza.
+            </p>
+          </article>
+
+          <article class="history-card reveal" data-era="ds">
+            <span class="lime-tag">2017 • GEN VII</span>
+            <h3>Sun &amp; Moon: Level 50 Standardization</h3>
+            <p>
+              Alola Dex legality, Z-Moves, and strict auto-leveling of all Pokémon to Level 50.
+            </p>
+          </article>
+
+          <article class="history-card reveal" data-era="switch">
+            <span class="lime-tag">2020–2022 • GEN VIII</span>
+            <h3>Sword &amp; Shield: Dynamax Era</h3>
+            <p>
+              Three-turn Dynamax &amp; Gigantamax on Switch, online Players Cup (2020), and London
+              Worlds return (2022, Series 12).
+            </p>
+          </article>
+
+          <article class="history-card reveal" data-era="switch">
+            <span class="lime-tag">2023–2025 • GEN IX</span>
+            <h3>Scarlet &amp; Violet: Terastallization</h3>
+            <p>
+              Tera typing &amp; Open Team Sheets across Yokohama (2023), Honolulu (2024, Reg G),
+              and dynamic 2025 formats.
+            </p>
+          </article>
+
+          <article class="history-card featured-card reveal" data-era="champions">
+            <span class="lime-tag">2026 • CHAMPIONS ERA</span>
+            <h3>San Francisco Worlds &amp; Pokémon Champions</h3>
+            <p>
+              2026 Worlds at San Francisco’s Moscone &amp; Chase Center alongside the dedicated
+              cross-platform <em>Pokémon Champions</em> hub.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="section section-alt" id="features">
+    <!-- Section 4: Off-White Diamond Surface — Current Regulations & Mechanics + Gold Backdrop -->
+    <section class="section section-light" id="regulations">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Inside the Arena</p>
-          <h2>Core Modes &amp; Competitive Design</h2>
-          <p class="section-subtitle">
-            Every system in <em>Pokémon Champions</em> is streamlined to get Trainers into balanced,
-            high-stakes matches quickly.
+        <div class="section-head-light reveal">
+          <p class="eyebrow-purple">CURRENT META &amp; MECHANICS</p>
+          <h2>REGULATION M-D &amp; THE OMNI RING</h2>
+          <p>
+            Select any mechanic card below to inspect verified late-2026 competitive rules inside
+            <em>Pokémon Champions</em>.
           </p>
         </div>
 
-        <div class="card-grid two-col">
-          <article class="feature-card">
-            <h3>Three Matchmaking Pillars</h3>
-            <p>
-              Compete on the global ladder in <strong>Ranked Battles</strong>, test creative rosters
-              in <strong>Casual Battles</strong>, or host custom rulesets with friends in
-              <strong>Private Battles</strong>—available in both Single and Double formats.
-            </p>
-          </article>
+        <div class="mech-grid reveal">
+          <div class="mech-buttons" role="tablist" aria-label="Champions mechanics">
+            <button class="mech-btn active" type="button" data-mech="reg-md">
+              <span class="lime-tag">CURRENT RULESET</span>
+              <strong>Regulation M-D (Dec 2026 – Mar 2027)</strong>
+            </button>
+            <button class="mech-btn" type="button" data-mech="mega">
+              <span class="lime-tag">ACTIVE MECHANIC</span>
+              <strong>Mega Evolution (80+ Mega Forms)</strong>
+            </button>
+            <button class="mech-btn" type="button" data-mech="omni">
+              <span class="lime-tag">SIGNATURE GEAR</span>
+              <strong>The Omni Ring</strong>
+            </button>
+            <button class="mech-btn" type="button" data-mech="tera">
+              <span class="lime-tag">FORMAT STATUS</span>
+              <strong>Terastallization Legality</strong>
+            </button>
+          </div>
 
-          <article class="feature-card">
-            <h3>Generational Battle Mechanics</h3>
-            <p>
-              Launch formats highlight <strong>Mega Evolution</strong>—including newly introduced
-              Mega Stones—while promotional teasers spotlighting <strong>Terastallization</strong>
-              showcase the arena’s vision for rotating multi-era rulesets.
-            </p>
-          </article>
+          <div class="gold-backed-panel">
+            <div class="gold-hex-back" aria-hidden="true"></div>
+            <div class="mech-card-detail" aria-live="polite">
+              <span class="lime-tag" id="mech-badge">CURRENT RULESET</span>
+              <h3 id="mech-title">Regulation M-D (December 2026 – March 2027)</h3>
+              <p id="mech-desc">
+                Competitive play in Pokémon Champions progresses through rolling M-series
+                regulations (M-A, M-B, M-C, and now Regulation M-D). Matches run as Level 50 Double
+                Battles using Bring 6, Pick 4, anchored by Mega Evolution rosters.
+              </p>
+              <ul class="mech-list-items" id="mech-bullets">
+                <li>Format: Level 50 Double Battles (Bring 6, Pick 4)</li>
+                <li>Schedule: Runs December 2026 through March 2027</li>
+                <li>Focus: Mega Evolution-centered competitive pool</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <article class="feature-card">
-            <h3>Official Esports Integration</h3>
-            <p>
-              Designed around the atmosphere of real-world championship stages, the game connects
-              directly with Play! Pokémon VGC tournament circuits and competitive rankings.
-            </p>
-          </article>
+    <!-- Section 5: Mint-to-Lime Quiz Banner -->
+    <section class="section section-mint" id="quiz">
+      <div class="container">
+        <div class="section-head-mint reveal">
+          <p class="eyebrow-navy">TEST YOUR KNOWLEDGE</p>
+          <h2>VGC &amp; CHAMPIONS QUICK QUIZ</h2>
+          <p>Verify what you learned about VGC rules, history, and Regulation M-D.</p>
+        </div>
 
-          <article class="feature-card">
-            <h3>Accessible Cross-Progression</h3>
-            <p>
-              Build and refine a team at home on Nintendo Switch, then queue into Ranked or Casual
-              matches on mobile with unified Nintendo Account progress.
-            </p>
-          </article>
+        <div class="quiz-box reveal">
+          <div class="quiz-meta">
+            <span id="quiz-progress">Question 1 of 5</span>
+            <span id="quiz-score">Score: 0</span>
+          </div>
+          <h3 id="quiz-question">Loading question...</h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+          <div class="quiz-actions">
+            <button class="pill-btn pill-btn-purple" type="button" id="quiz-next" hidden>
+              <span class="btn-ball" aria-hidden="true"></span>
+              <span>Next Question</span>
+            </button>
+            <button class="pill-btn pill-btn-dark" type="button" id="quiz-restart" hidden>
+              <span>Restart Quiz</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Official-Style Deep Indigo Footer with Curved Mint-to-Lime Top Swoosh -->
   <footer class="site-footer">
-    <div class="container footer-content">
-      <div>
-        <p class="footer-title">Pokémon Champions — Introduction &amp; History</p>
-        <p class="footer-note">
-          Educational web project created with semantic HTML5 and external CSS, ready for GitHub
-          Pages deployment. Pokémon and related titles belong to Nintendo, Creatures Inc., and GAME
-          FREAK inc.
-        </p>
+    <div class="footer-swoosh" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path d="M0,45 Q720,-20 1440,45 L1440,70 L0,70 Z" fill="#090e44" />
+      </svg>
+    </div>
+
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <div>
+          <p class="footer-heading">VGC &amp; POKÉMON CHAMPIONS ACADEMY</p>
+          <p class="footer-copy">
+            Educational project built with verified VGC history (2008–2026), official rules, and
+            Pokémon Champions Regulation M-D data. Styled after the official Pokémon Champions portal.
+          </p>
+        </div>
+        <div class="footer-badges">
+          <span class="region-pill">Global VGC Archive</span>
+        </div>
       </div>
-      <a class="back-to-top" href="#top">Back to top &uarr;</a>
+
+      <p class="footer-legal">
+        Pokémon, Pokémon Champions, and Play! Pokémon VGC are trademarks of Nintendo, Creatures Inc.,
+        and GAME FREAK inc. No commercial affiliation.
+      </p>
     </div>
   </footer>
+
+  <!-- Floating Purple Back-to-Top Circle Button -->
+  <a class="floating-top-btn" href="#top" aria-label="Back to top">^</a>
 
   <script src="script.js"></script>
 </body>
