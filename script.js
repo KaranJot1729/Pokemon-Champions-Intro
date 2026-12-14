@@ -1,7 +1,7 @@
-// Official Champions-style interactions: Reduced Motion toggle, dropdown, tabs, squad simulator,
-// era filters, Regulation M-D explorer, scroll animations, and VGC Quiz.
+// Dynamic animations, scroll progress, Omni Ring/Reg M-D switcher, VGC era timeline,
+// Bring 6 Pick 4 simulator, and 5-question VGC Quiz.
 
-// 1. Reduced Motion Toggle (matching official Champions top utility bar)
+// 1. Reduced Motion Toggle
 const motionToggle = document.getElementById("motion-toggle");
 if (motionToggle) {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,63 +11,42 @@ if (motionToggle) {
   }
 
   motionToggle.addEventListener("click", () => {
-    const isReduced = document.body.classList.toggle("is-reduced-motion");
-    motionToggle.setAttribute("aria-pressed", String(isReduced));
+    const reduced = document.body.classList.toggle("is-reduced-motion");
+    motionToggle.setAttribute("aria-pressed", String(reduced));
   });
 }
 
-// 2. Mobile Menu & Community/More Dropdown
-const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+// 2. Mobile Nav Toggle
+const navToggle = document.getElementById("nav-toggle");
 const primaryNav = document.getElementById("primary-nav");
-const dropdownBtn = document.getElementById("quick-links-btn");
-const dropdownMenu = document.getElementById("quick-links-menu");
 
-if (mobileMenuBtn && primaryNav) {
-  mobileMenuBtn.addEventListener("click", () => {
+if (navToggle && primaryNav) {
+  navToggle.addEventListener("click", () => {
     const isOpen = primaryNav.classList.toggle("is-open");
-    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    navToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
   primaryNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       primaryNav.classList.remove("is-open");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-expanded", "false");
     });
   });
 }
 
-if (dropdownBtn && dropdownMenu) {
-  dropdownBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isHidden = dropdownMenu.hasAttribute("hidden");
-    if (isHidden) {
-      dropdownMenu.removeAttribute("hidden");
-      dropdownBtn.classList.add("is-open");
-      dropdownBtn.setAttribute("aria-expanded", "true");
-    } else {
-      dropdownMenu.setAttribute("hidden", "");
-      dropdownBtn.classList.remove("is-open");
-      dropdownBtn.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  document.addEventListener("click", () => {
-    dropdownMenu.setAttribute("hidden", "");
-    dropdownBtn.classList.remove("is-open");
-    dropdownBtn.setAttribute("aria-expanded", "false");
-  });
-}
-
-// 3. Scroll Progress & Active Link Highlight
+// 3. Scroll Progress & Active Section Highlight
 const progressBar = document.getElementById("scroll-progress-bar");
 const sections = document.querySelectorAll("main section[id]");
-const navLinks = document.querySelectorAll(".primary-nav > a");
+const navLinks = document.querySelectorAll(".primary-nav a");
 
 window.addEventListener("scroll", () => {
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+  if (progressBar) {
+    progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }
 
   let currentId = "";
   sections.forEach((sec) => {
@@ -93,51 +72,146 @@ if ("IntersectionObserver" in window) {
     },
     { threshold: 0.1 }
   );
-  revealNodes.forEach((node) => observer.observe(node));
+  revealNodes.forEach((el) => observer.observe(el));
 } else {
-  revealNodes.forEach((node) => node.classList.add("is-visible"));
+  revealNodes.forEach((el) => el.classList.add("is-visible"));
 }
 
-// 5. Learn VGC Tabs (+ quick-jump support from dropdown)
-const tabButtons = document.querySelectorAll(".tab-btn");
-const tabPanels = document.querySelectorAll(".tab-panel");
+// 5. Cross-Platform Arena & Regulation M-D Interactive Topics
+const arenaTopics = {
+  reg: {
+    title: "Regulation M-D (December 2026 – March 2027)",
+    body: "Follows rolling M-series rulesets (M-A, M-B, M-C, and M-D). Runs Level 50 Double Battles (Bring 6, Pick 4) across Ranked, Casual, and Private Battles on Nintendo Switch, Switch 2, iOS, and Android."
+  },
+  mega: {
+    title: "Mega Evolution (80+ Mega Forms)",
+    body: "Anchors the current M-series competitive pool, featuring 80+ Mega Evolutions including Mega Garchomp Z, Mega Heatran, and Mega Tatsugiri (with its signature ability Premium Grade). Hold a Mega Stone; Mega Evolve once per battle per team."
+  },
+  omni: {
+    title: "The Omni Ring (Omni-Band)",
+    body: "Signature wrist-worn device in Pokémon Champions that conceptually unifies generational mechanics (Mega Ring, Z-Ring, Dynamax Band). Official Regulation Sets dictate which mechanic is active each competitive season."
+  },
+  tera: {
+    title: "Terastallization Status",
+    body: "Early promotional trailers teased Mega Charizard X facing a Terastallized Dondozo. However, Terastallization is currently shelved and not active in standard Pokémon Champions competitive regulations."
+  },
+  home: {
+    title: "Pokémon HOME & Matchmaking Modes",
+    body: "Link Pokémon HOME to bring compatible partners from Scarlet & Violet and Pokémon GO into Ranked Battles (global ladder), Casual Battles, or custom Private Battles in Single & Double formats."
+  },
+  origin: {
+    title: "How Pokémon Champions Was Born",
+    body: "Born to fill a 20-year standalone console battle gap after Pokémon Battle Revolution (2006). Developed by The Pokémon Works (The Pokémon Company + ILCA joint studio formed March 2024) and planned by Game Freak; revealed Feb 27, 2025."
+  }
+};
 
-function activateTab(tabKey) {
-  tabButtons.forEach((b) => {
-    const match = b.dataset.tab === tabKey;
-    b.classList.toggle("active", match);
-    b.setAttribute("aria-selected", String(match));
-  });
-  tabPanels.forEach((p) => {
-    p.classList.toggle("active", p.id === `tab-${tabKey}`);
-  });
-}
+const topicTabs = document.querySelectorAll(".dark-pill-tab");
+const topicTitle = document.getElementById("topic-title");
+const topicBody = document.getElementById("topic-body");
 
-tabButtons.forEach((btn) => {
-  btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+topicTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const info = arenaTopics[tab.dataset.topic];
+    if (!info) return;
+
+    topicTabs.forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+
+    if (topicTitle) topicTitle.textContent = info.title;
+    if (topicBody) topicBody.textContent = info.body;
+  });
 });
 
-document.querySelectorAll("[data-jump-tab]").forEach((link) => {
-  link.addEventListener("click", () => activateTab(link.dataset.jumpTab));
+// 6. VGC History Era Switcher
+const eraContent = {
+  "2008-2013": [
+    {
+      kicker: "ERA 01 • 2008–2010",
+      title: "Dawn of the Official VGC Circuit",
+      body: "Following the 2008 Video Game Showdown (Diamond & Pearl), official VGC launched in 2009 at San Diego (Platinum), crowning Kazuyuki Tsuji as the first World Champion. In 2010 (HeartGold & SoulSilver), Restricted Legends like Kyogre, Groudon, and Rayquaza shaped weather-driven doubles."
+    }
+  ],
+  "2014-2019": [
+    {
+      kicker: "ERA 02 • 2014–2017",
+      title: "Mega Evolution, Primals & Level 50 Scaling",
+      body: "Pokémon X & Y (2014) brought VGC into 3D and debuted Mega Evolution—highlighted by Se Jun Park's iconic Pachirisu Worlds win. ORAS (2016) saw Primal Groudon, Primal Kyogre, and Mega Rayquaza, while Sun & Moon (2017) introduced Z-Moves and standardized auto-leveling of all Pokémon to Level 50."
+    }
+  ],
+  "2020-2025": [
+    {
+      kicker: "ERA 03 • 2020–2025",
+      title: "Switch Era: Dynamax & Terastallization",
+      body: "Sword & Shield (2020–2022) introduced 3-turn Dynamax, the online Players Cup, and Series 12's return to London Worlds. Scarlet & Violet (2023–2025) revolutionized VGC with Terastallization and Open Team Sheets across Yokohama (2023) and Honolulu (2024, Regulation G)."
+    }
+  ],
+  "2026+": [
+    {
+      kicker: "ERA 04 • 2026+",
+      title: "San Francisco Worlds & Pokémon Champions",
+      body: "The 2026 World Championships arrive in San Francisco (Moscone Center & Chase Center) as competitive battling transitions onto Pokémon Champions—launching on Switch (Apr 8, 2026) and mobile (Jun 17, 2026) under Mega-anchored Regulation M-D."
+    }
+  ]
+};
+
+const eraButtons = document.querySelectorAll(".era-btn");
+const eraCardsContainer = document.getElementById("era-cards");
+
+eraButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const items = eraContent[btn.dataset.era];
+    if (!items || !eraCardsContainer) return;
+
+    eraButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    eraCardsContainer.innerHTML = items
+      .map(
+        (item) => `
+        <article class="era-detail-card">
+          <span class="era-kicker">${item.kicker}</span>
+          <h3>${item.title}</h3>
+          <p>${item.body}</p>
+        </article>`
+      )
+      .join("");
+  });
 });
 
-// 6. Interactive Bring 6, Pick 4 Squad Practice
+// 7. Interactive Lab Tabs (Bring 6 Pick 4 Simulator + Quiz)
+const labTabs = document.querySelectorAll(".lab-tab");
+const labPanels = document.querySelectorAll(".lab-panel");
+
+labTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.lab;
+    labTabs.forEach((t) => t.classList.remove("active"));
+    labPanels.forEach((p) => p.classList.remove("active"));
+
+    tab.classList.add("active");
+    const panel = document.getElementById(`lab-${target}`);
+    if (panel) panel.classList.add("active");
+  });
+});
+
+// 8. Bring 6, Pick 4 Practice Simulator
 const rosterCards = document.querySelectorAll(".roster-card");
 const simCounter = document.getElementById("sim-counter");
 const simFeedback = document.getElementById("sim-feedback");
 const simReset = document.getElementById("sim-reset");
 let selectedSquad = [];
 
-function updateSimulator() {
+function updateSimUI() {
   if (simCounter) simCounter.textContent = `${selectedSquad.length} / 4 Selected`;
   if (!simFeedback) return;
 
   if (selectedSquad.length === 0) {
-    simFeedback.textContent = "Select 4 squad roles above to preview your Lead pair and Back pair.";
+    simFeedback.textContent =
+      "Pick 4 roles above to see your Lead pair, Back pair, and tactical check.";
     return;
   }
   if (selectedSquad.length < 4) {
-    simFeedback.textContent = `Selected: ${selectedSquad.map((s) => s.name).join(", ")}. Pick ${
+    simFeedback.textContent = `Picked: ${selectedSquad.map((s) => s.name).join(", ")}. Select ${
       4 - selectedSquad.length
     } more.`;
     return;
@@ -146,11 +220,11 @@ function updateSimulator() {
   const leads = `${selectedSquad[0].name} + ${selectedSquad[1].name}`;
   const back = `${selectedSquad[2].name} + ${selectedSquad[3].name}`;
   const hasSpeed = selectedSquad.some((s) => s.role === "speed" || s.role === "trickroom");
-  const advice = hasSpeed
-    ? "Strong structure: you have Speed Control to manage turn order in 4v4 Doubles."
-    : "Tip: try including Tailwind or Trick Room so your squad controls turn order.";
+  const tip = hasSpeed
+    ? "Balanced pick: you have Speed Control to manage turn order in 4v4 Doubles."
+    : "Tip: consider adding Tailwind or Trick Room so your squad controls turn order.";
 
-  simFeedback.innerHTML = `<strong>Leads:</strong> ${leads} &nbsp;|&nbsp; <strong>Back:</strong> ${back}<br>${advice}`;
+  simFeedback.innerHTML = `<strong>Leads:</strong> ${leads} &nbsp;|&nbsp; <strong>Back:</strong> ${back}<br>${tip}`;
 }
 
 rosterCards.forEach((card) => {
@@ -166,7 +240,7 @@ rosterCards.forEach((card) => {
       selectedSquad.push({ name, role });
       card.classList.add("selected");
     }
-    updateSimulator();
+    updateSimUI();
   });
 });
 
@@ -174,94 +248,12 @@ if (simReset) {
   simReset.addEventListener("click", () => {
     selectedSquad = [];
     rosterCards.forEach((c) => c.classList.remove("selected"));
-    updateSimulator();
+    updateSimUI();
   });
 }
 
-// 7. VGC History Era Filter
-const eraButtons = document.querySelectorAll("[data-era-filter]");
-const historyCards = document.querySelectorAll("#vgc-timeline .history-card");
-
-eraButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const era = btn.dataset.eraFilter;
-    eraButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    historyCards.forEach((card) => {
-      const visible = era === "all" || card.dataset.era === era;
-      card.classList.toggle("is-hidden", !visible);
-    });
-  });
-});
-
-// 8. Regulation M-D & Mechanics Explorer
-const mechData = {
-  "reg-md": {
-    badge: "CURRENT RULESET",
-    title: "Regulation M-D (December 2026 – March 2027)",
-    desc: "Competitive play in Pokémon Champions progresses through rolling M-series regulations (M-A, M-B, M-C, and now Regulation M-D). Matches run as Level 50 Double Battles using Bring 6, Pick 4, anchored by Mega Evolution rosters.",
-    bullets: [
-      "Format: Level 50 Double Battles (Bring 6, Pick 4)",
-      "Schedule: Runs December 2026 through March 2027",
-      "Focus: Mega Evolution-centered competitive pool"
-    ]
-  },
-  mega: {
-    badge: "ACTIVE MECHANIC",
-    title: "Mega Evolution (80+ Mega Forms)",
-    desc: "Mega Evolution is the centerpiece of M-series competition, featuring 80+ Mega Evolutions—including newer additions like Mega Garchomp Z, Mega Heatran, and Mega Tatsugiri (with its signature ability Premium Grade).",
-    bullets: [
-      "Requirement: Pokémon must hold its matching Mega Stone",
-      "Limit: Mega Evolve once per battle per team",
-      "Updates: Returning and new Megas feature updated abilities and stats"
-    ]
-  },
-  omni: {
-    badge: "SIGNATURE GEAR",
-    title: "The Omni Ring (Omni-Band)",
-    desc: "The Omni Ring is the signature wrist-worn device in Pokémon Champions, serving as the unified successor to the Mega Ring, Z-Ring, and Dynamax Band. Official Regulation Sets govern which mechanic is active each season.",
-    bullets: [
-      "Role: Unifies generational battle mechanics conceptually",
-      "Regulation Control: Current M-series rules activate Mega Evolution",
-      "Balance: Prevents unchecked gimmick stacking in ranked play"
-    ]
-  },
-  tera: {
-    badge: "FORMAT STATUS",
-    title: "Terastallization Legality",
-    desc: "Early reveal trailers teased Mega Charizard X facing off against a Terastallized Dondozo. However, Terastallization is currently shelved and inactive in standard Pokémon Champions competitive regulations.",
-    bullets: [
-      "Status in Reg M-D: Not active in standard ranked rules",
-      "Reason: Combining Tera and Megas requires separate balancing",
-      "Current Anchor: Mega Evolution leads official play"
-    ]
-  }
-};
-
-const mechBtns = document.querySelectorAll(".mech-btn");
-const mechBadge = document.getElementById("mech-badge");
-const mechTitle = document.getElementById("mech-title");
-const mechDesc = document.getElementById("mech-desc");
-const mechBullets = document.getElementById("mech-bullets");
-
-mechBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const info = mechData[btn.dataset.mech];
-    if (!info) return;
-
-    mechBtns.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-
-    if (mechBadge) mechBadge.textContent = info.badge;
-    if (mechTitle) mechTitle.textContent = info.title;
-    if (mechDesc) mechDesc.textContent = info.desc;
-    if (mechBullets) mechBullets.innerHTML = info.bullets.map((b) => `<li>${b}</li>`).join("");
-  });
-});
-
-// 9. Interactive Knowledge Quiz
-const quizQuestions = [
+// 9. Interactive 5-Question VGC Quiz
+const quizData = [
   {
     q: "In official VGC matches, how many Pokémon do you register vs. bring into battle?",
     options: [
@@ -276,13 +268,13 @@ const quizQuestions = [
     q: "Where and when was the first official Pokémon Video Game World Championships held?",
     options: ["London in 2014", "San Diego in 2009", "Yokohama in 2023"],
     answer: 1,
-    explain: "Official VGC launched in 2009 with Worlds in San Diego, California (won by Kazuyuki Tsuji)."
+    explain: "Official VGC launched in 2009 at San Diego, California (won by Kazuyuki Tsuji)."
   },
   {
-    q: "Which current Regulation Set runs in Pokémon Champions from December 2026 to March 2027?",
+    q: "Which Regulation Set runs in Pokémon Champions from December 2026 to March 2027?",
     options: ["Regulation G", "Regulation M-D", "Series 12"],
     answer: 1,
-    explain: "Pokémon Champions moved through M-A, M-B, and M-C into Regulation M-D (Dec 2026 – Mar 2027)."
+    explain: "Pokémon Champions moved through M-A, M-B, and M-C into Regulation M-D."
   },
   {
     q: "How many times can a team Mega Evolve per battle in Pokémon Champions?",
@@ -302,7 +294,7 @@ const quizQuestions = [
       "Only in 6v6 Single Battles"
     ],
     answer: 1,
-    explain: "Terastallization appeared in early trailers, but current standard Champions regulations focus on Mega Evolution."
+    explain: "Terastallization appeared in early trailers, but current standard Champions regulations center on Mega Evolution."
   }
 ];
 
@@ -317,11 +309,11 @@ const quizFeedback = document.getElementById("quiz-feedback");
 const quizNext = document.getElementById("quiz-next");
 const quizRestart = document.getElementById("quiz-restart");
 
-function renderQuestion() {
-  const item = quizQuestions[quizIndex];
+function renderQuiz() {
+  const item = quizData[quizIndex];
   if (!item || !quizQuestion || !quizOptions) return;
 
-  if (quizProgress) quizProgress.textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+  if (quizProgress) quizProgress.textContent = `Question ${quizIndex + 1} of ${quizData.length}`;
   if (quizScore) quizScore.textContent = `Score: ${score}`;
   quizQuestion.textContent = item.q;
   if (quizFeedback) quizFeedback.textContent = "";
@@ -334,13 +326,13 @@ function renderQuestion() {
     btn.type = "button";
     btn.className = "quiz-opt";
     btn.textContent = optText;
-    btn.addEventListener("click", () => handleAnswer(idx));
+    btn.addEventListener("click", () => handleQuizAnswer(idx));
     quizOptions.appendChild(btn);
   });
 }
 
-function handleAnswer(selectedIdx) {
-  const item = quizQuestions[quizIndex];
+function handleQuizAnswer(selectedIdx) {
+  const item = quizData[quizIndex];
   const buttons = quizOptions.querySelectorAll(".quiz-opt");
   buttons.forEach((b, idx) => {
     b.disabled = true;
@@ -356,10 +348,10 @@ function handleAnswer(selectedIdx) {
     quizFeedback.textContent = `Not quite. ${item.explain}`;
   }
 
-  if (quizIndex < quizQuestions.length - 1) {
+  if (quizIndex < quizData.length - 1) {
     if (quizNext) quizNext.hidden = false;
   } else {
-    if (quizFeedback) quizFeedback.textContent += ` Final Score: ${score} / ${quizQuestions.length}.`;
+    if (quizFeedback) quizFeedback.textContent += ` Final Score: ${score} / ${quizData.length}.`;
     if (quizRestart) quizRestart.hidden = false;
   }
 }
@@ -367,7 +359,7 @@ function handleAnswer(selectedIdx) {
 if (quizNext) {
   quizNext.addEventListener("click", () => {
     quizIndex += 1;
-    renderQuestion();
+    renderQuiz();
   });
 }
 
@@ -375,8 +367,8 @@ if (quizRestart) {
   quizRestart.addEventListener("click", () => {
     quizIndex = 0;
     score = 0;
-    renderQuestion();
+    renderQuiz();
   });
 }
 
-renderQuestion();
+renderQuiz();
